@@ -1,14 +1,19 @@
 # api2model
 
-Turn JSON API payloads into typed models — Swift, Kotlin, TypeScript/Zod, and SQL — entirely in the browser.
+Transform JSON into readable views and production-ready models. Explore your data as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin, TypeScript/Zod, or SQL models. No sign-up. Your data never leaves your browser.
 
-**Live demo:** [https://api2model.vercel.app](https://api2model.vercel.app)
+**Live demo:** [https://api2model.vercel.app/?demo=1](https://api2model.vercel.app/?demo=1) (loads sample JSON)
 
-No account. No backend. Your data stays on your machine.
+Built by [Shezad Ahamed](https://iamshezad.github.io/).
 
 ---
 
 ## Features
+
+### JSON formatter & viewer
+- Paste or type JSON and format it in one click
+- Inspect with syntax-highlighted **Code**, **Form**, **Text**, or **Tree** views
+- Rename keys inline while exploring the structure
 
 ### Bring in an API response
 - **JSON** — paste or edit a payload, format it, and parse
@@ -46,11 +51,13 @@ Copy generated code with one click.
 ## How to use
 
 1. Open [api2model.vercel.app](https://api2model.vercel.app) (or run locally).
-2. Paste JSON, a cURL command, or import a Postman collection.
+2. Paste your own JSON to format & view it, or import a cURL / Postman collection.
 3. Hit **Parse** (or fetch via cURL / Postman).
 4. Explore the payload in Code / Form / Text / Tree / Blueprint.
 5. Open **Generate** and pick a platform + framework.
 6. Copy the models, or export the blueprint as PNG/SVG.
+
+> Prefer a guided first look? Open the [demo with sample data](https://api2model.vercel.app/?demo=1).
 
 > **Note on live fetch:** cURL Execute and Postman Fetch run from your browser, so the target API must allow CORS. If a request is blocked, paste the JSON response instead.
 

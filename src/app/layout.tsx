@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "api2model — JSON to Models",
   description:
-    "Client-side developer utility. Transform JSON payloads into Swift, Kotlin, TypeScript, Zod, and SQL schemas.",
+    "Transform JSON into readable views and production-ready models. Explore your data as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin, TypeScript/Zod, or SQL models. No sign-up. Your data never leaves your browser.",
 };
 
 export default function RootLayout({
