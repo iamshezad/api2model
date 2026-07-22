@@ -18,12 +18,6 @@ import {
   type HistoryEntry,
 } from "@/store/useAppStore";
 
-const GHOST_ENTRIES = [
-  { label: "users response", ago: "2h ago" },
-  { label: "orders payload", ago: "Yesterday" },
-  { label: "auth token schema", ago: "3 days ago" },
-];
-
 function formatRelativeTime(ts: number): string {
   const diff = Date.now() - ts;
   const mins = Math.floor(diff / 60_000);
@@ -221,7 +215,6 @@ function HistoryEntryRow({
 }
 
 export function HistoryPanel() {
-  const user = useAppStore((s) => s.user);
   const rawJson = useAppStore((s) => s.rawJson);
   const history = useAppStore((s) => s.history);
   const open = useAppStore((s) => s.historyPanelOpen);
@@ -230,14 +223,10 @@ export function HistoryPanel() {
   const saveCurrentToHistory = useAppStore((s) => s.saveCurrentToHistory);
   const renameHistoryEntry = useAppStore((s) => s.renameHistoryEntry);
   const deleteHistoryEntry = useAppStore((s) => s.deleteHistoryEntry);
-  const openAuthModal = useAppStore((s) => s.openAuthModal);
 
   const [saveLabel, setSaveLabel] = useState("");
   const suggestedLabel = rawJson.trim() ? inferHistoryLabel(rawJson) : "";
-
-  const entries = user ? history : GHOST_ENTRIES;
-  const isLocked = !user;
-  const canSave = !!user && !!rawJson.trim();
+  const canSave = !!rawJson.trim();
 
   const handleSaveNamed = () => {
     saveCurrentToHistory(saveLabel.trim() || undefined);
@@ -276,93 +265,57 @@ export function HistoryPanel() {
 
         {open && (
           <div className="relative min-h-0 flex-1">
-            <div
-              className={`console-scroll flex h-full flex-col overflow-auto transition-all duration-300 ${
-                isLocked ? "blur-[2px] select-none" : ""
-              }`}
-            >
-              {user && (
-                <div className="shrink-0 border-b border-app p-2">
-                  <label className="mb-1 block font-mono text-[9px] uppercase tracking-wider text-app-muted">
-                    Save as
-                  </label>
-                  <div className="flex items-center gap-1">
-                    <input
-                      type="text"
-                      value={saveLabel}
-                      onChange={(e) => setSaveLabel(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && canSave) handleSaveNamed();
-                      }}
-                      placeholder={suggestedLabel || "Name this payload"}
-                      disabled={!canSave}
-                      className="min-w-0 flex-1 rounded border border-zinc-800 bg-app-elevated px-2 py-1 font-mono text-[10px] text-app-primary outline-none placeholder:text-app-muted focus:border-[color:var(--app-accent)] disabled:opacity-40"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleSaveNamed}
-                      disabled={!canSave}
-                      className="shrink-0 rounded border border-zinc-800 px-2 py-1 font-mono text-[10px] text-app-secondary transition-colors hover:border-[color:var(--app-accent)] hover:text-app-accent disabled:opacity-40"
-                    >
-                      Save
-                    </button>
-                  </div>
+            <div className="console-scroll flex h-full flex-col overflow-auto">
+              <div className="shrink-0 border-b border-app p-2">
+                <label className="mb-1 block font-mono text-[9px] uppercase tracking-wider text-app-muted">
+                  Save as
+                </label>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="text"
+                    value={saveLabel}
+                    onChange={(e) => setSaveLabel(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && canSave) handleSaveNamed();
+                    }}
+                    placeholder={suggestedLabel || "Name this payload"}
+                    disabled={!canSave}
+                    className="min-w-0 flex-1 rounded border border-zinc-800 bg-app-elevated px-2 py-1 font-mono text-[10px] text-app-primary outline-none placeholder:text-app-muted focus:border-[color:var(--app-accent)] disabled:opacity-40"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSaveNamed}
+                    disabled={!canSave}
+                    className="shrink-0 rounded border border-zinc-800 px-2 py-1 font-mono text-[10px] text-app-secondary transition-colors hover:border-[color:var(--app-accent)] hover:text-app-accent disabled:opacity-40"
+                  >
+                    Save
+                  </button>
                 </div>
-              )}
+                <p className="mt-1.5 font-mono text-[8px] leading-relaxed text-app-muted">
+                  Stored in this browser only
+                </p>
+              </div>
 
               <div className="min-h-0 flex-1 p-2">
-                {entries.length === 0 ? (
+                {history.length === 0 ? (
                   <p className="px-2 py-4 text-center font-mono text-[10px] text-app-muted">
                     No saved payloads yet
                   </p>
                 ) : (
                   <ul className="space-y-1">
-                    {user
-                      ? history.map((entry) => (
-                          <HistoryEntryRow
-                            key={entry.id}
-                            entry={entry}
-                            onLoad={() => loadHistoryEntry(entry.id)}
-                            onRename={(label) => renameHistoryEntry(entry.id, label)}
-                            onDelete={() => deleteHistoryEntry(entry.id)}
-                          />
-                        ))
-                      : GHOST_ENTRIES.map((ghost, i) => (
-                          <li
-                            key={i}
-                            className="rounded-md px-2.5 py-2 opacity-60"
-                            aria-hidden
-                          >
-                            <p className="truncate font-mono text-[11px] text-app-secondary">
-                              {ghost.label}
-                            </p>
-                            <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] text-app-muted">
-                              <Clock className="h-2.5 w-2.5" />
-                              {ghost.ago}
-                            </p>
-                          </li>
-                        ))}
+                    {history.map((entry) => (
+                      <HistoryEntryRow
+                        key={entry.id}
+                        entry={entry}
+                        onLoad={() => loadHistoryEntry(entry.id)}
+                        onRename={(label) => renameHistoryEntry(entry.id, label)}
+                        onDelete={() => deleteHistoryEntry(entry.id)}
+                      />
+                    ))}
                   </ul>
                 )}
               </div>
             </div>
-
-            {isLocked && (
-              <div className="absolute inset-0 flex items-center justify-center p-3 transition-opacity duration-300">
-                <div className="rounded-lg border border-zinc-800 bg-zinc-950/85 p-4 shadow-[0_0_32px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-all duration-300">
-                  <p className="text-center font-mono text-[10px] leading-relaxed text-zinc-300">
-                    Sign up to auto-save your API history across sessions.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={openAuthModal}
-                    className="accent-cta mt-3 w-full rounded-md px-3 py-1.5 font-mono text-[10px]"
-                  >
-                    Get started
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>

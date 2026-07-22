@@ -52,7 +52,6 @@ export function ModelFactory({ platform }: ModelFactoryProps) {
   }, []);
 
   const parsedBlueprint = useAppStore((s) => s.parsedBlueprint);
-  const isPremium = useAppStore((s) => s.isPremium);
 
   const generateOptions = useMemo(
     () => (origin ? { origin } : undefined),
@@ -124,7 +123,7 @@ export function ModelFactory({ platform }: ModelFactoryProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex shrink-0 items-center justify-end gap-2 border-b border-app px-4 py-2">
-        {isPremium && <CopyButton code={code} />}
+        <CopyButton code={code} />
       </div>
 
       {frameworkConfig && (

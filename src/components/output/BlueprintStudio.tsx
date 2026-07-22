@@ -20,7 +20,6 @@ import "@xyflow/react/dist/style.css";
 import { useParsedJson, EmptyView } from "@/lib/useParsedJson";
 import { parseJsonToSchema, layoutSchemaGraph } from "@/lib/blueprintSchema";
 import { TableNode } from "@/components/output/nodes/TableNode";
-import { useAppStore } from "@/store/useAppStore";
 
 const nodeTypes: NodeTypes = { tableNode: TableNode };
 
@@ -33,16 +32,9 @@ function StudioToolbar({
 }) {
   const { getNodes, zoomIn, zoomOut, fitView } = useReactFlow();
   const [exporting, setExporting] = useState<"png" | "svg" | null>(null);
-  const user = useAppStore((s) => s.user);
-  const openAuthModal = useAppStore((s) => s.openAuthModal);
 
   const exportBlueprint = useCallback(
     async (format: "png" | "svg") => {
-      if (!user) {
-        openAuthModal();
-        return;
-      }
-
       const flowNodes = getNodes();
       if (flowNodes.length === 0 || !canvasRef.current) return;
 
@@ -94,7 +86,7 @@ function StudioToolbar({
         setExporting(null);
       }
     },
-    [canvasRef, getNodes, user, openAuthModal]
+    [canvasRef, getNodes]
   );
 
   return (

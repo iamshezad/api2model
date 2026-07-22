@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "api2model.dev — JSON to Models",
+  title: "api2model — JSON to Models",
   description:
     "Client-side developer utility. Transform JSON payloads into Swift, Kotlin, TypeScript, Zod, and SQL schemas.",
 };

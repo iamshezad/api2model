@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# api2model
 
-## Getting Started
+Turn JSON API payloads into typed models — Swift, Kotlin, TypeScript/Zod, and SQL — entirely in the browser.
 
-First, run the development server:
+**Live demo:** [https://api2model.vercel.app](https://api2model.vercel.app)
+
+No account. No backend. Your data stays on your machine.
+
+---
+
+## Features
+
+### Bring in an API response
+- **JSON** — paste or edit a payload, format it, and parse
+- **cURL** — paste a curl command, preview method/URL/headers, then execute the request
+- **Postman** — import Collection v2.0/v2.1 + optional Environment, resolve `{{variables}}`, load example responses, or fetch live
+
+### Inspect the payload
+- **Code** — syntax-highlighted JSON
+- **Form** — typed field tree with inline key rename
+- **Text** — pretty-printed plain JSON
+- **Tree** — expandable property table with key rename
+- **Blueprint** — visual schema graph (tables + relations); export as **PNG** or **SVG**
+
+### Generate models
+| Platform | Options |
+| --- | --- |
+| **iOS (Swift)** | Native Codable · Alamofire + ObjectMapper |
+| **Android (Kotlin)** | Retrofit + Moshi · Ktor Serialization |
+| **Web** | Axios + Zod · Fetch + TypeScript |
+| **Database** | SQL `CREATE TABLE` + foreign keys |
+
+Copy generated code with one click.
+
+### Local history
+- Auto-saves parsed payloads in this browser (up to 50)
+- Rename, reload, or delete entries anytime
+- Stored in `localStorage` only — nothing is uploaded
+
+### Other
+- Light / dark / system theme
+- Fully client-side — works offline after first load (except live API fetches)
+
+---
+
+## How to use
+
+1. Open [api2model.vercel.app](https://api2model.vercel.app) (or run locally).
+2. Paste JSON, a cURL command, or import a Postman collection.
+3. Hit **Parse** (or fetch via cURL / Postman).
+4. Explore the payload in Code / Form / Text / Tree / Blueprint.
+5. Open **Generate** and pick a platform + framework.
+6. Copy the models, or export the blueprint as PNG/SVG.
+
+> **Note on live fetch:** cURL Execute and Postman Fetch run from your browser, so the target API must allow CORS. If a request is blocked, paste the JSON response instead.
+
+---
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm start       # serve production build
+npm run lint    # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+- [Next.js](https://nextjs.org) 16 · React 19 · TypeScript
+- [Zustand](https://zustand-demo.pmnd.rs) (state + `localStorage` persist)
+- [Zod](https://zod.dev) · [Tailwind CSS](https://tailwindcss.com) 4
+- [@xyflow/react](https://reactflow.dev) (Blueprint Studio)
+- [html-to-image](https://github.com/bubkoo/html-to-image) (PNG/SVG export)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Privacy
 
-## Deploy on Vercel
+api2model does not collect accounts, telemetry, or server-side history. Payloads and generated code are processed in your browser and optionally saved to local storage on that device only.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contributing
+
+Issues and pull requests are welcome. For larger changes, open an issue first so we can align on direction.
+
+---
+
+## License
+
+MIT

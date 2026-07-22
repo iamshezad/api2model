@@ -19,8 +19,8 @@ export interface GenerateOptions {
   origin?: string;
 }
 
-const DEFAULT_ORIGIN = "https://api2model.dev";
-const BRAND = "api2model.dev";
+const DEFAULT_ORIGIN = "api2model";
+const BRAND = "api2model";
 
 function generationHeader(
   prefix: "//" | "--",
