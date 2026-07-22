@@ -7,6 +7,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { SAMPLE_JSON } from "@/lib/samplePayload";
 
 const DEVELOPER_URL = "https://iamshezad.github.io/";
+const GITHUB_URL = "https://github.com/iamshezad/api2model";
 
 interface AboutModalProps {
   open: boolean;
@@ -73,28 +74,26 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
             About api2model
           </h2>
           <p className="mt-2 font-mono text-xs leading-relaxed text-zinc-400">
-            Transform JSON into readable views and production-ready models. Explore
-            your data as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin,
-            TypeScript/Zod, or SQL models. No sign-up. Your data never leaves your
-            browser.
+            Transform JSON into readable views and production-ready models. No
+            sign-up. Your data never leaves your browser.
           </p>
 
           <ul className="mt-4 space-y-1.5 font-mono text-[11px] leading-relaxed text-zinc-500">
             <li>
-              <span className="text-zinc-300">Input</span> — paste JSON, run cURL, or
-              import a Postman collection &amp; environment
+              <span className="text-zinc-300">Input</span> — JSON, cURL, or Postman
+              collection &amp; environment
             </li>
             <li>
-              <span className="text-zinc-300">Views</span> — Code, Form, Text, Tree, and
-              Blueprint schema graph
+              <span className="text-zinc-300">Views</span> — Code, Form, Text, Tree,
+              Blueprint
             </li>
             <li>
               <span className="text-zinc-300">Generate</span> — Swift, Kotlin,
-              TypeScript/Zod, SQL (framework options included)
+              TypeScript/Zod, SQL
             </li>
             <li>
-              <span className="text-zinc-300">Extras</span> — format JSON, rename keys,
-              export Blueprint PNG/SVG, local history
+              <span className="text-zinc-300">Extras</span> — format, rename keys,
+              PNG/SVG export, local history
             </li>
           </ul>
 
@@ -109,6 +108,15 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
                 Built by <span className="text-inherit">Shezad Ahamed</span>
               </span>
               <ExternalLink className="h-3.5 w-3.5 opacity-80 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-between rounded-lg border border-zinc-800 px-3.5 py-2.5 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900/60 hover:text-zinc-200"
+            >
+              <span>View on GitHub</span>
+              <ExternalLink className="h-3.5 w-3.5 opacity-70" />
             </a>
             <button
               type="button"
