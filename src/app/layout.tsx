@@ -14,9 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "api2model — JSON to Models",
+  title: {
+    default: "api2model",
+    template: "%s — api2model",
+  },
   description:
-    "Transform JSON into readable views and production-ready models. Explore your data as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin, TypeScript/Zod, or SQL models. No sign-up. Your data never leaves your browser.",
+    "Browser tools for JSON, encoding, crypto, HTTP, and generating models from API payloads.",
 };
 
 export default function RootLayout({

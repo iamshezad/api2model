@@ -11,7 +11,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const sizeClass = size === "sm" ? "text-sm" : "text-xs";
   const wordClass =
-    variant === "inverse" ? "text-zinc-100" : "text-app-primary";
+    variant === "inverse" ? "text-app-primary" : "text-app-primary";
 
   return (
     <div className={`font-mono tracking-tight ${sizeClass} ${className}`}>

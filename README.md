@@ -1,10 +1,10 @@
 # api2model
 
-Transform JSON into readable views and production-ready models. Explore your data as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin, TypeScript/Zod, or SQL models. No sign-up. Your data never leaves your browser.
+Browser toolkit for JSON and API work. Inspect payloads as Code, Form, Tree, or Blueprint, then generate Swift, Kotlin, TypeScript/Zod, or SQL. Runs locally — nothing is uploaded.
 
 **Live demo:** [https://api2model.vercel.app/?demo=1](https://api2model.vercel.app/?demo=1) (loads sample JSON)
 
-Built by [Shezad Ahamed](https://iamshezad.github.io/).
+Built by [Shezad Ahamed](https://iamshezad.dev).
 
 ---
 

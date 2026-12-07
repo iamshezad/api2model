@@ -38,7 +38,7 @@ const WEB_OPTIONS: { value: WebFramework; label: string }[] = [
 ];
 
 const SELECT_CLASS =
-  "rounded border border-zinc-800 bg-app-elevated px-2 py-1 font-mono text-[10px] text-app-secondary outline-none transition-colors hover:border-zinc-600 focus:border-[color:var(--app-accent)] focus:text-app-primary";
+  "rounded-[var(--app-radius-sm)] border border-app bg-app-elevated px-2 py-1.5 font-sans text-[11px] text-app-secondary outline-none transition-colors hover:border-[color:var(--app-border)] focus:border-[color:var(--app-accent-solid)] focus:shadow-[0_0_0_3px_var(--app-accent-soft)] focus:text-app-primary";
 
 export function ModelFactory({ platform }: ModelFactoryProps) {
   const [iosFramework, setIosFramework] = useState<IosFramework>("native_codable");
@@ -193,7 +193,7 @@ function CopyButton({ code }: { code: string }) {
       type="button"
       onClick={handleCopy}
       disabled={!code}
-      className="btn-secondary flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] transition-all hover:border-[color:var(--app-accent)] hover:text-app-accent disabled:opacity-40"
+      className="btn-secondary flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border px-2.5 py-1.5 font-sans text-[12px] transition-all disabled:opacity-40"
     >
       {copied ? (
         <>

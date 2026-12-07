@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Clock,
-  ChevronLeft,
-  ChevronRight,
   History,
   Pencil,
   Trash2,
@@ -71,7 +69,7 @@ function HistoryEntryMenu({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="History entry options"
-        className="mr-1 mt-1.5 rounded p-1 text-app-muted opacity-0 transition-opacity hover:bg-app-panel hover:text-app-primary group-hover:opacity-100 data-[open=true]:opacity-100"
+        className="mr-1 mt-1.5 cursor-pointer rounded-[var(--app-radius-sm)] p-1 text-app-muted opacity-0 transition-opacity hover:bg-[color:var(--app-hover)] hover:text-app-primary group-hover:opacity-100 data-[open=true]:opacity-100"
         data-open={open}
       >
         <MoreHorizontal className="h-3.5 w-3.5" />
@@ -79,7 +77,7 @@ function HistoryEntryMenu({
 
       <div
         role="menu"
-        className={`absolute top-[calc(100%+2px)] right-0 z-50 min-w-[7.5rem] origin-top-right overflow-hidden rounded-md border border-zinc-800 bg-zinc-950/95 py-1 shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-150 ${
+        className={`absolute top-[calc(100%+2px)] right-0 z-50 min-w-[7.5rem] origin-top-right overflow-hidden rounded-[var(--app-radius-sm)] border border-app bg-app-panel py-1 shadow-[var(--app-shadow-lg)] backdrop-blur-md transition-all duration-150 ${
           open
             ? "pointer-events-auto scale-100 opacity-100"
             : "pointer-events-none scale-95 opacity-0"
@@ -93,7 +91,7 @@ function HistoryEntryMenu({
             setOpen(false);
             onRename();
           }}
-          className="flex w-full items-center gap-2 px-2.5 py-1.5 font-mono text-[10px] text-app-secondary transition-colors hover:bg-app-elevated hover:text-app-primary"
+          className="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 font-sans text-[11px] text-app-secondary transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
         >
           <Pencil className="h-3 w-3" />
           Rename
@@ -106,7 +104,7 @@ function HistoryEntryMenu({
             setOpen(false);
             onDelete();
           }}
-          className="flex w-full items-center gap-2 px-2.5 py-1.5 font-mono text-[10px] text-app-secondary transition-colors hover:bg-red-500/10 hover:text-red-400"
+          className="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 font-sans text-[11px] text-app-secondary transition-colors hover:bg-[color:var(--app-danger-soft)] hover:text-[color:var(--app-danger)]"
         >
           <Trash2 className="h-3 w-3" />
           Delete
@@ -152,7 +150,7 @@ function HistoryEntryRow({
 
   if (editing) {
     return (
-      <li className="rounded-md border border-app bg-app-elevated px-2 py-1.5">
+      <li className="rounded-[var(--app-radius-sm)] border border-app bg-app-elevated px-2 py-1.5">
         <div className="flex items-center gap-1">
           <input
             ref={inputRef}
@@ -163,13 +161,13 @@ function HistoryEntryRow({
               if (e.key === "Enter") commitRename();
               if (e.key === "Escape") cancelRename();
             }}
-            className="min-w-0 flex-1 rounded border border-zinc-800 bg-app-panel px-1.5 py-0.5 font-mono text-[11px] text-app-primary outline-none focus:border-[color:var(--app-accent)]"
+            className="min-w-0 flex-1 rounded-[var(--app-radius-sm)] border border-app bg-app-panel px-1.5 py-0.5 font-sans text-[11px] text-app-primary outline-none focus:border-[color:var(--app-accent-solid)] focus:shadow-[0_0_0_3px_var(--app-accent-soft)]"
           />
           <button
             type="button"
             onClick={commitRename}
             aria-label="Save title"
-            className="rounded p-1 text-app-accent hover:bg-app-panel"
+            className="cursor-pointer rounded-[var(--app-radius-sm)] p-1 text-app-accent hover:bg-app-panel"
           >
             <Check className="h-3 w-3" />
           </button>
@@ -177,7 +175,7 @@ function HistoryEntryRow({
             type="button"
             onClick={cancelRename}
             aria-label="Cancel rename"
-            className="rounded p-1 text-app-muted hover:bg-app-panel hover:text-app-primary"
+            className="cursor-pointer rounded-[var(--app-radius-sm)] p-1 text-app-muted hover:bg-app-panel hover:text-app-primary"
           >
             <X className="h-3 w-3" />
           </button>
@@ -188,16 +186,16 @@ function HistoryEntryRow({
 
   return (
     <li>
-      <div className="group flex items-start rounded-md border border-transparent transition-all duration-200 hover:border-app hover:bg-app-elevated">
+      <div className="group flex items-start rounded-[var(--app-radius-sm)] border border-transparent transition-all duration-200 hover:border-app hover:bg-[color:var(--app-hover)]">
         <button
           type="button"
           onClick={onLoad}
-          className="min-w-0 flex-1 px-2.5 py-2 text-left"
+          className="min-w-0 flex-1 cursor-pointer px-2.5 py-2 text-left"
         >
-          <p className="truncate font-mono text-[11px] text-app-primary">
+          <p className="truncate font-sans text-[12px] font-medium text-app-primary">
             {entry.label}
           </p>
-          <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] text-app-muted">
+          <p className="mt-0.5 flex items-center gap-1 font-sans text-[10px] text-app-muted">
             <Clock className="h-2.5 w-2.5" />
             {formatRelativeTime(entry.savedAt)}
           </p>
@@ -214,6 +212,11 @@ function HistoryEntryRow({
   );
 }
 
+/**
+ * Payload history for API → Models only.
+ * Overlay drawer (not a permanent rail) so the workspace stays two-pane.
+ * Different from toolkit "Recent tools" — this stores JSON payloads.
+ */
 export function HistoryPanel() {
   const rawJson = useAppStore((s) => s.rawJson);
   const history = useAppStore((s) => s.history);
@@ -223,10 +226,20 @@ export function HistoryPanel() {
   const saveCurrentToHistory = useAppStore((s) => s.saveCurrentToHistory);
   const renameHistoryEntry = useAppStore((s) => s.renameHistoryEntry);
   const deleteHistoryEntry = useAppStore((s) => s.deleteHistoryEntry);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const [saveLabel, setSaveLabel] = useState("");
   const suggestedLabel = rawJson.trim() ? inferHistoryLabel(rawJson) : "";
   const canSave = !!rawJson.trim();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") toggleHistoryPanel();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, toggleHistoryPanel]);
 
   const handleSaveNamed = () => {
     saveCurrentToHistory(saveLabel.trim() || undefined);
@@ -234,91 +247,115 @@ export function HistoryPanel() {
   };
 
   return (
-    <aside
-      className={`relative flex shrink-0 flex-col border-r border-app bg-app-panel transition-all duration-300 ease-in-out ${
-        open ? "w-[220px]" : "w-10"
-      }`}
-    >
-      <div className="flex h-full flex-col overflow-hidden">
-        <div className="flex shrink-0 items-center justify-between border-b border-app px-2 py-2">
-          {open && (
-            <div className="flex items-center gap-1.5 px-1 font-mono text-[10px] uppercase tracking-wider text-app-muted transition-opacity duration-300">
-              <History className="h-3 w-3" />
-              Saved History
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={toggleHistoryPanel}
-            aria-label={open ? "Collapse history panel" : "Expand history panel"}
-            className={`rounded-md p-1.5 text-app-muted transition-colors hover:bg-app-elevated hover:text-app-primary ${
-              open ? "" : "mx-auto"
-            }`}
-          >
-            {open ? (
-              <ChevronLeft className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronRight className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
+    <>
+      <button
+        type="button"
+        onClick={toggleHistoryPanel}
+        aria-expanded={open}
+        aria-controls="payload-history-drawer"
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--app-radius-sm)] px-2.5 py-1.5 font-sans text-[12px] transition-colors ${
+          open
+            ? "bg-[color:var(--app-accent-soft)] text-app-accent"
+            : "text-app-muted hover:bg-[color:var(--app-hover)] hover:text-app-primary"
+        }`}
+        title="Saved payloads"
+      >
+        <History className="h-3.5 w-3.5" />
+        <span className="hidden sm:inline">Payloads</span>
+        {history.length > 0 && (
+          <span className="rounded-md bg-[color:var(--app-hover)] px-1.5 py-0.5 font-sans text-[10px] tabular-nums text-app-muted">
+            {history.length}
+          </span>
+        )}
+      </button>
 
-        {open && (
-          <div className="relative min-h-0 flex-1">
-            <div className="console-scroll flex h-full flex-col overflow-auto">
-              <div className="shrink-0 border-b border-app p-2">
-                <label className="mb-1 block font-mono text-[9px] uppercase tracking-wider text-app-muted">
-                  Save as
-                </label>
-                <div className="flex items-center gap-1">
-                  <input
-                    type="text"
-                    value={saveLabel}
-                    onChange={(e) => setSaveLabel(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && canSave) handleSaveNamed();
-                    }}
-                    placeholder={suggestedLabel || "Name this payload"}
-                    disabled={!canSave}
-                    className="min-w-0 flex-1 rounded border border-zinc-800 bg-app-elevated px-2 py-1 font-mono text-[10px] text-app-primary outline-none placeholder:text-app-muted focus:border-[color:var(--app-accent)] disabled:opacity-40"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleSaveNamed}
-                    disabled={!canSave}
-                    className="shrink-0 rounded border border-zinc-800 px-2 py-1 font-mono text-[10px] text-app-secondary transition-colors hover:border-[color:var(--app-accent)] hover:text-app-accent disabled:opacity-40"
-                  >
-                    Save
-                  </button>
-                </div>
-                <p className="mt-1.5 font-mono text-[8px] leading-relaxed text-app-muted">
-                  Stored in this browser only
+      {open && (
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px]"
+            aria-hidden
+            onClick={toggleHistoryPanel}
+          />
+          <aside
+            id="payload-history-drawer"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Saved payloads"
+            className="fixed top-0 right-0 z-50 flex h-full w-[min(100%,300px)] flex-col border-l border-app bg-app-panel shadow-[var(--app-shadow-lg)] animate-in slide-in-from-right duration-200"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-app px-3 py-3">
+              <div>
+                <p className="flex items-center gap-1.5 font-sans text-[13px] font-semibold text-app-primary">
+                  <History className="h-3.5 w-3.5 text-app-accent" />
+                  Payloads
+                </p>
+                <p className="mt-0.5 font-sans text-[11px] text-app-muted">
+                  Saved JSON for this tool
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={toggleHistoryPanel}
+                aria-label="Close payloads"
+                className="cursor-pointer rounded-[var(--app-radius-sm)] p-2 text-app-muted hover:bg-[color:var(--app-hover)] hover:text-app-primary"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
 
-              <div className="min-h-0 flex-1 p-2">
-                {history.length === 0 ? (
-                  <p className="px-2 py-4 text-center font-mono text-[10px] text-app-muted">
-                    No saved payloads yet
-                  </p>
-                ) : (
-                  <ul className="space-y-1">
-                    {history.map((entry) => (
-                      <HistoryEntryRow
-                        key={entry.id}
-                        entry={entry}
-                        onLoad={() => loadHistoryEntry(entry.id)}
-                        onRename={(label) => renameHistoryEntry(entry.id, label)}
-                        onDelete={() => deleteHistoryEntry(entry.id)}
-                      />
-                    ))}
-                  </ul>
-                )}
+            <div className="shrink-0 border-b border-app p-3">
+              <label className="mb-1.5 block font-sans text-[11px] font-medium text-app-muted">
+                Save current payload
+              </label>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  value={saveLabel}
+                  onChange={(e) => setSaveLabel(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && canSave) handleSaveNamed();
+                  }}
+                  placeholder={suggestedLabel || "Name this payload"}
+                  disabled={!canSave}
+                  className="min-w-0 flex-1 rounded-[var(--app-radius-sm)] border border-app bg-app px-2 py-2 font-sans text-[12px] text-app-primary outline-none placeholder:text-app-muted focus:border-[color:var(--app-accent-solid)] focus:shadow-[0_0_0_3px_var(--app-accent-soft)] disabled:opacity-40"
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveNamed}
+                  disabled={!canSave}
+                  className="btn-primary cursor-pointer shrink-0 rounded-[var(--app-radius-sm)] px-2.5 py-2 font-sans text-[12px] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Save
+                </button>
               </div>
             </div>
-          </div>
-        )}
-      </div>
-    </aside>
+
+            <div className="console-scroll min-h-0 flex-1 overflow-auto p-2">
+              {history.length === 0 ? (
+                <p className="px-3 py-8 text-center font-sans text-[12px] leading-relaxed text-app-muted">
+                  No saved payloads yet.
+                </p>
+              ) : (
+                <ul className="space-y-1">
+                  {history.map((entry) => (
+                    <HistoryEntryRow
+                      key={entry.id}
+                      entry={entry}
+                      onLoad={() => {
+                        loadHistoryEntry(entry.id);
+                        toggleHistoryPanel();
+                      }}
+                      onRename={(label) => renameHistoryEntry(entry.id, label)}
+                      onDelete={() => deleteHistoryEntry(entry.id)}
+                    />
+                  ))}
+                </ul>
+              )}
+            </div>
+          </aside>
+        </>
+      )}
+    </>
   );
 }

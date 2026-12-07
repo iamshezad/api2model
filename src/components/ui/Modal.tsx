@@ -32,21 +32,21 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--app-bg)]/80 p-4 backdrop-blur-sm"
       onClick={(e) => e.target === overlayRef.current && onClose()}
     >
-      <div className="flex h-[min(88vh,900px)] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-app bg-app-panel shadow-[0_0_60px_var(--app-accent-soft)]">
+      <div className="flex h-[min(88vh,900px)] w-full max-w-5xl flex-col overflow-hidden rounded-[var(--app-radius-lg)] border border-app bg-app-panel shadow-[var(--app-shadow-lg)]">
         <div className="flex shrink-0 items-center justify-between border-b border-app px-5 py-3.5">
           <div>
-            <h2 className="font-mono text-sm text-app-primary">{title}</h2>
+            <h2 className="font-sans text-sm font-semibold text-app-primary">{title}</h2>
             {subtitle && (
-              <p className="mt-0.5 font-mono text-[11px] text-app-muted">{subtitle}</p>
+              <p className="mt-0.5 font-sans text-[12px] text-app-muted">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-app-muted transition-colors hover:bg-app-elevated hover:text-app-primary"
+            className="rounded-[var(--app-radius-sm)] p-1.5 text-app-muted transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
           >
             <X className="h-4 w-4" />
           </button>

@@ -78,7 +78,7 @@ function GenerateMenu({
         aria-expanded={open}
         aria-haspopup="menu"
         title="Generate platform models from JSON"
-        className="btn-secondary group flex items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-[10px] transition-all hover:border-[color:var(--app-accent)] hover:text-app-accent disabled:cursor-not-allowed disabled:opacity-30"
+        className="btn-primary group flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border px-3 py-1.5 font-sans text-[12px] transition-all disabled:cursor-not-allowed disabled:opacity-30"
       >
         Generate
         <ChevronDown
@@ -90,13 +90,13 @@ function GenerateMenu({
 
       <div
         role="menu"
-        className={`absolute top-[calc(100%+4px)] right-0 z-50 min-w-[200px] origin-top-right overflow-hidden rounded-lg border border-app bg-app-panel shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-200 ease-out ${
+        className={`absolute top-[calc(100%+4px)] right-0 z-50 min-w-[220px] origin-top-right overflow-hidden rounded-[var(--app-radius)] border border-app bg-app-panel shadow-[var(--app-shadow-lg)] transition-all duration-200 ease-out ${
           open && !disabled
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none -translate-y-1 scale-95 opacity-0"
         }`}
       >
-        <p className="border-b border-app px-3 py-2 font-mono text-[9px] leading-relaxed text-app-muted">
+        <p className="border-b border-app px-3 py-2.5 font-sans text-[11px] leading-relaxed text-app-muted">
           Generate typed models from your JSON
         </p>
         {PLATFORMS.map((p) => (
@@ -108,7 +108,7 @@ function GenerateMenu({
               setOpen(false);
               onSelect(p.id);
             }}
-            className="flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] text-app-secondary transition-colors hover:bg-app-elevated hover:text-app-primary"
+            className="flex w-full items-center gap-2.5 px-3 py-2.5 font-sans text-[12px] text-app-secondary transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
           >
             {p.icon}
             {p.label}
@@ -127,15 +127,15 @@ export function BlueprintPanel() {
   return (
     <>
       <div className="flex h-full flex-col">
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-app px-3 py-2.5">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-app bg-app-panel px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-1">
             {VIEWS.map((v) => (
               <button
                 key={v.id}
                 type="button"
                 onClick={() => setView(v.id)}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[11px] transition-all ${
-                  view === v.id ? "tab-active ring-1 ring-[color:var(--app-border)]" : "tab-inactive"
+                className={`flex items-center gap-1.5 rounded-[var(--app-radius-sm)] px-2.5 py-1.5 font-sans text-[12px] font-medium transition-all ${
+                  view === v.id ? "tab-active" : "tab-inactive"
                 }`}
               >
                 {v.icon}

@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { SourceConsole } from "@/components/input/SourceConsole";
 import { BlueprintPanel } from "@/components/output/BlueprintPanel";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { HistoryPanel } from "@/components/layout/HistoryPanel";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { AboutModal } from "@/components/shared/AboutModal";
+import { SettingsModal } from "@/components/shared/SettingsModal";
+import { ToolkitIcon } from "@/components/toolkit/icons";
 import { useAppStore } from "@/store/useAppStore";
+import { useToolkitStore } from "@/store/useToolkitStore";
 import { DEMO_QUERY, SAMPLE_JSON } from "@/lib/samplePayload";
+import { CATEGORY_META } from "@/tools/categoryMeta";
 
 const GITHUB_URL = "https://github.com/iamshezad/api2model";
 
@@ -25,10 +31,18 @@ function GitHubMark({ className }: { className?: string }) {
   );
 }
 
-export function AppCanvas() {
+type AppCanvasProps = {
+  /** When hosted inside ToolkitShell, fill parent instead of the viewport. */
+  embedded?: boolean;
+};
+
+export function AppCanvas({ embedded = false }: AppCanvasProps) {
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const parseAndBuild = useAppStore((s) => s.parseAndBuild);
+  const ensureCategoryOpen = useToolkitStore((s) => s.ensureCategoryOpen);
   const demoLoaded = useRef(false);
+  const meta = CATEGORY_META.api;
 
   useEffect(() => {
     if (demoLoaded.current) return;
@@ -41,7 +55,6 @@ export function AppCanvas() {
       if (demoLoaded.current) return;
       demoLoaded.current = true;
       parseAndBuild(SAMPLE_JSON);
-      // Drop the query so a normal refresh keeps the user's session state.
       const url = new URL(window.location.href);
       url.searchParams.delete(DEMO_QUERY);
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
@@ -57,24 +70,77 @@ export function AppCanvas() {
 
   return (
     <>
-      <div className="flex h-screen flex-col overflow-hidden bg-app text-app-primary">
-        <header className="flex h-12 shrink-0 items-center justify-between border-b border-app px-5">
-          <BrandLogo />
-          <div className="flex items-center gap-1.5">
+      <div
+        className={`flex flex-col overflow-hidden bg-app text-app-primary ${
+          embedded ? "h-full" : "h-screen"
+        }`}
+      >
+        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-app bg-app-panel px-4 sm:px-5">
+          <div className="min-w-0 flex items-center gap-3">
+            {embedded ? (
+              <nav
+                aria-label="Breadcrumb"
+                className="flex min-w-0 flex-wrap items-center gap-1 font-sans text-[12px] text-app-muted"
+              >
+                <Link
+                  href="/"
+                  className="cursor-pointer transition-colors hover:text-app-secondary"
+                >
+                  Home
+                </Link>
+                <ChevronRight className="h-3 w-3 opacity-50" aria-hidden />
+                <a
+                  href="/#category-api"
+                  onClick={() => ensureCategoryOpen("api")}
+                  className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-app-secondary"
+                >
+                  <span
+                    className="inline-flex h-4 w-4 items-center justify-center rounded"
+                    style={{ background: meta.tint, color: meta.tintFg }}
+                  >
+                    <ToolkitIcon name={meta.icon} className="h-2.5 w-2.5" />
+                  </span>
+                  API &amp; Models
+                </a>
+                <ChevronRight className="h-3 w-3 opacity-50" aria-hidden />
+                <span className="truncate font-medium text-app-primary">
+                  API → Models
+                </span>
+              </nav>
+            ) : (
+              <>
+                <BrandLogo />
+                <span className="hidden h-4 w-px bg-[color:var(--app-border)] sm:block" />
+                <p className="hidden font-sans text-[12px] text-app-muted sm:block">
+                  JSON → models in your browser
+                </p>
+              </>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <HistoryPanel />
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View source on GitHub"
               title="GitHub"
-              className="rounded-md p-1.5 text-app-muted transition-colors hover:bg-app-elevated hover:text-app-primary"
+              className="cursor-pointer rounded-[var(--app-radius-sm)] p-2 text-app-muted transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
             >
               <GitHubMark className="h-3.5 w-3.5" />
             </a>
             <button
               type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="cursor-pointer rounded-[var(--app-radius-sm)] px-2.5 py-1.5 font-sans text-[12px] text-app-muted transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
+            >
+              Settings
+            </button>
+            <button
+              type="button"
               onClick={() => setAboutOpen(true)}
-              className="rounded-md px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-app-muted transition-colors hover:bg-app-elevated hover:text-app-primary"
+              className="cursor-pointer rounded-[var(--app-radius-sm)] px-2.5 py-1.5 font-sans text-[12px] text-app-muted transition-colors hover:bg-[color:var(--app-hover)] hover:text-app-primary"
             >
               About
             </button>
@@ -83,18 +149,26 @@ export function AppCanvas() {
         </header>
 
         <div className="flex min-h-0 flex-1">
-          <HistoryPanel />
-
-          <aside className="flex w-[42%] min-w-[360px] flex-col border-r border-app">
+          <aside className="flex w-full max-w-[42%] min-w-[280px] flex-col border-r border-app bg-app-panel sm:min-w-[360px]">
             <SourceConsole />
           </aside>
 
-          <main className="flex min-w-0 flex-1 flex-col">
+          <main className="flex min-w-0 flex-1 flex-col bg-app">
             <BlueprintPanel />
           </main>
         </div>
+
+        <footer className="flex h-8 shrink-0 items-center justify-between border-t border-app bg-app-panel px-5">
+          <p className="font-sans text-[11px] text-app-muted">
+            Paste → Build → Generate
+          </p>
+          <p className="hidden font-sans text-[11px] text-app-muted sm:block">
+            Local only
+          </p>
+        </footer>
       </div>
 
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </>
   );

@@ -38,12 +38,12 @@ const TYPE_STYLES: Record<
   },
   null: {
     label: "Null",
-    className: "bg-zinc-500/10 text-app-muted ring-zinc-500/20",
+    className: "bg-[color:var(--app-hover)] text-app-muted ring-[color:var(--app-border)]",
     icon: <span className="text-[8px]">∅</span>,
   },
   array: {
     label: "Array",
-    className: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400",
+    className: "bg-[color:var(--app-success-soft)] text-[color:var(--app-success)] ring-[color:var(--app-success)]/20",
     icon: <Brackets className="h-2.5 w-2.5" />,
   },
   object: {

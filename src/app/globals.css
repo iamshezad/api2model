@@ -2,61 +2,85 @@
 
 :root,
 [data-theme="light"] {
-  --app-bg: #f4f4f5;
-  --app-panel: #ffffff;
-  --app-elevated: #fafafa;
-  --app-border: #e4e4e7;
-  --app-border-subtle: #f4f4f5;
-  --app-primary: #18181b;
-  --app-secondary: #52525b;
-  --app-muted: #71717a;
+  --app-bg: #f7f5f0;
+  --app-panel: #fdfcf9;
+  --app-elevated: #efebe3;
+  --app-border: #2a272321;
+  --app-border-subtle: #2a272314;
+  --app-primary: #2a2723;
+  --app-secondary: #4d4943;
+  --app-muted: #6e6a62;
   --app-accent: #059669;
+  --app-accent-fg: #ffffff;
   --app-accent-soft: rgba(5, 150, 105, 0.1);
-  --json-key: #7c3aed;
-  --json-string: #0369a1;
-  --json-number: #047857;
-  --json-boolean: #b45309;
-  --json-null: #71717a;
-  --json-bracket: #52525b;
-  --json-colon: #a1a1aa;
-  --scrollbar: #d4d4d8;
+  --app-accent-solid: #059669;
+  --app-success: #059669;
+  --app-success-soft: rgba(5, 150, 105, 0.12);
+  --app-danger: #d4291b;
+  --app-danger-soft: #d4291b1a;
+  --app-hover: #2a27230a;
+  --app-active: #1111111a;
+  --json-key: #2f4fe0;
+  --json-string: #17733a;
+  --json-number: #b04a00;
+  --json-boolean: #9b21b8;
+  --json-null: #77736a;
+  --json-bracket: #4d4943;
+  --json-colon: #9e998f;
+  --scrollbar: #c8c2b6;
   --selection-bg: rgba(5, 150, 105, 0.2);
-  --studio-canvas: #fafafa;
-  --studio-grid: rgba(161, 161, 170, 0.35);
-  --studio-edge: rgba(113, 113, 122, 0.45);
-  --studio-node-bg: #ffffff;
-  --studio-node-border: #e4e4e7;
-  --studio-pk: #059669;
-  --studio-fk: #6366f1;
+  --studio-canvas: #f2efe8;
+  --studio-grid: rgba(42, 39, 35, 0.12);
+  --studio-edge: rgba(42, 39, 35, 0.28);
+  --studio-node-bg: #fdfcf9;
+  --studio-node-border: #2a272321;
+  --studio-pk: #12804a;
+  --studio-fk: #3554f5;
+  --app-shadow: 0 1px 2px #2a27230d, 0 4px 14px #2a27230f;
+  --app-shadow-lg: 0 2px 4px #2a27230d, 0 12px 28px #2a272314;
+  --app-radius: 10px;
+  --app-radius-sm: 6px;
+  --app-radius-lg: 14px;
+  --app-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  --app-bg: #09090b;
-  --app-panel: #0f0f12;
-  --app-elevated: #18181b;
-  --app-border: #27272a;
-  --app-border-subtle: #1f1f23;
-  --app-primary: #fafafa;
-  --app-secondary: #d4d4d8;
-  --app-muted: #a1a1aa;
+  --app-bg: #161513;
+  --app-panel: #1e1d1b;
+  --app-elevated: #272523;
+  --app-border: #ffffff17;
+  --app-border-subtle: #ffffff0f;
+  --app-primary: #e6e2da;
+  --app-secondary: #c2bdb3;
+  --app-muted: #9a958b;
   --app-accent: #34d399;
+  --app-accent-fg: #052e1f;
   --app-accent-soft: rgba(52, 211, 153, 0.12);
-  --json-key: #c4b5fd;
-  --json-string: #7dd3fc;
-  --json-number: #6ee7b7;
-  --json-boolean: #fcd34d;
-  --json-null: #d4d4d8;
-  --json-bracket: #e4e4e7;
-  --json-colon: #71717a;
-  --scrollbar: #3f3f46;
+  --app-accent-solid: #34d399;
+  --app-success: #34d399;
+  --app-success-soft: rgba(52, 211, 153, 0.12);
+  --app-danger: #ff7a6e;
+  --app-danger-soft: #ff7a6e1a;
+  --app-hover: #ffffff0b;
+  --app-active: #f5f2ea1f;
+  --json-key: #8ea2ff;
+  --json-string: #86bfa1;
+  --json-number: #cfa074;
+  --json-boolean: #b98ec4;
+  --json-null: #9a958b;
+  --json-bracket: #c2bdb3;
+  --json-colon: #6f6a62;
+  --scrollbar: #3d3a35;
   --selection-bg: rgba(52, 211, 153, 0.25);
-  --studio-canvas: #09090b;
-  --studio-grid: rgba(63, 63, 70, 0.55);
-  --studio-edge: #3f3f46;
-  --studio-node-bg: #18181b;
-  --studio-node-border: #27272a;
-  --studio-pk: #34d399;
-  --studio-fk: #a5b4fc;
+  --studio-canvas: #121110;
+  --studio-grid: rgba(255, 255, 255, 0.06);
+  --studio-edge: #ffffff1f;
+  --studio-node-bg: #1e1d1b;
+  --studio-node-border: #ffffff17;
+  --studio-pk: #5fd99a;
+  --studio-fk: #8ea2ff;
+  --app-shadow: 0 1px 2px #00000040, 0 6px 18px #00000047;
+  --app-shadow-lg: 0 2px 6px #0000004d, 0 14px 32px #00000059;
 }
 
 @theme inline {
@@ -80,6 +104,10 @@
 
 @utility bg-app-muted {
   background-color: var(--app-elevated);
+}
+
+@utility bg-app-hover {
+  background-color: var(--app-hover);
 }
 
 @utility text-app-primary {
@@ -146,10 +174,9 @@ body {
 }
 
 .tab-active {
-  background-color: var(--app-elevated);
+  background-color: var(--app-active);
   color: var(--app-primary);
-  box-shadow: 0 0 12px var(--app-accent-soft);
-  ring: 1px solid var(--app-border);
+  box-shadow: inset 0 0 0 1px var(--app-border);
 }
 
 .tab-inactive {
@@ -157,7 +184,7 @@ body {
 }
 
 .tab-inactive:hover {
-  background-color: var(--app-panel);
+  background-color: var(--app-hover);
   color: var(--app-secondary);
 }
 
@@ -165,6 +192,13 @@ body {
   border-color: color-mix(in srgb, var(--app-accent) 35%, transparent);
   background-color: var(--app-accent-soft);
   color: var(--app-accent);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--app-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 18%, transparent);
+  box-shadow: 0 0 16px var(--app-accent-soft);
 }
 
 .btn-secondary {
@@ -173,23 +207,24 @@ body {
   color: var(--app-secondary);
 }
 
-.btn-secondary:hover {
-  border-color: var(--app-muted);
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--app-hover);
+  border-color: color-mix(in srgb, var(--app-primary) 18%, transparent);
   color: var(--app-primary);
 }
 
 .accent-badge {
-  border: 1px solid color-mix(in srgb, var(--app-accent) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-accent-solid) 40%, transparent);
   background: var(--app-accent-soft);
   color: var(--app-accent);
-  box-shadow: 0 0 10px var(--app-accent-soft);
 }
 
 .accent-cta {
   border: 1px solid color-mix(in srgb, var(--app-accent) 35%, transparent);
   background: var(--app-accent-soft);
   color: var(--app-accent);
-  transition: all 0.2s ease;
+  font-weight: 600;
+  transition: all 0.2s var(--app-ease);
 }
 
 .accent-cta:hover {
@@ -199,12 +234,19 @@ body {
 }
 
 .accent-glow {
-  box-shadow: 0 0 16px var(--app-accent-soft);
+  box-shadow: var(--app-shadow);
 }
 
 .accent-ring {
-  border-color: color-mix(in srgb, var(--app-accent) 40%, transparent);
-  box-shadow: 0 0 12px var(--app-accent-soft);
+  border-color: color-mix(in srgb, var(--app-accent-solid) 45%, transparent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
+}
+
+.panel-card {
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-panel);
+  box-shadow: var(--app-shadow);
 }
 
 .studio-canvas {
@@ -225,9 +267,9 @@ body {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--app-radius-sm);
   background: var(--app-panel);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--app-shadow);
 }
 
 .studio-toolbar button {
@@ -241,7 +283,7 @@ body {
   background: var(--app-panel);
   color: var(--app-muted);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s var(--app-ease), color 0.15s var(--app-ease);
 }
 
 .studio-toolbar button:last-child {
@@ -249,7 +291,7 @@ body {
 }
 
 .studio-toolbar button:hover:not(:disabled) {
-  background: var(--app-elevated);
+  background: var(--app-hover);
   color: var(--app-primary);
 }
 
@@ -268,9 +310,9 @@ body {
   gap: 0;
   overflow: hidden;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--app-radius-sm);
   background: var(--app-panel);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--app-shadow);
 }
 
 .studio-export-btn {
@@ -287,7 +329,7 @@ body {
 }
 
 .studio-export-btn:hover:not(:disabled) {
-  background: var(--app-elevated);
+  background: var(--app-hover);
   color: var(--app-primary);
 }
 
@@ -319,7 +361,7 @@ body {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--app-border);
-  border-radius: 6px;
+  border-radius: var(--app-radius-sm);
   background: color-mix(in srgb, var(--app-panel) 92%, transparent);
   backdrop-filter: blur(8px);
   padding: 4px 10px;
@@ -380,17 +422,17 @@ body {
 .studio-table-node {
   width: 248px;
   border: 1px solid var(--studio-node-border);
-  border-radius: 10px;
+  border-radius: var(--app-radius);
   background: var(--studio-node-bg);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--app-shadow);
+  transition: border-color 0.15s var(--app-ease), box-shadow 0.15s var(--app-ease);
 }
 
 .studio-table-node--active {
-  border-color: color-mix(in srgb, var(--app-accent) 55%, var(--studio-node-border));
+  border-color: color-mix(in srgb, var(--app-accent-solid) 55%, var(--studio-node-border));
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--app-accent) 25%, transparent),
-    0 8px 32px rgba(0, 0, 0, 0.28);
+    0 0 0 1px color-mix(in srgb, var(--app-accent-solid) 25%, transparent),
+    var(--app-shadow-lg);
 }
 
 .studio-table-header {
@@ -411,7 +453,7 @@ body {
 }
 
 .studio-table-badge {
-  border: 1px solid color-mix(in srgb, var(--app-accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-accent-solid) 30%, transparent);
   border-radius: 4px;
   background: var(--app-accent-soft);
   padding: 1px 6px;

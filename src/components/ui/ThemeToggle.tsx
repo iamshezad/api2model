@@ -25,18 +25,18 @@ export function ThemeToggle() {
   const followingSystem = appearance === "system";
 
   return (
-    <div className="flex items-center rounded-full border border-app bg-app-panel p-0.5">
+    <div className="flex items-center rounded-[var(--app-radius-sm)] border border-app bg-app p-0.5">
       <button
         type="button"
         title={followingSystem ? "Light (system)" : "Light"}
         aria-label={followingSystem ? "Light theme (following system)" : "Light theme"}
         aria-pressed={sunActive}
         onClick={() => setAppearance("light")}
-        className={`rounded-full p-1.5 transition-all duration-200 ${
+        className={`rounded-[5px] p-1.5 transition-all duration-200 ${
           sunActive
             ? followingSystem
-              ? "bg-app-elevated text-app-primary shadow-sm ring-1 ring-[color:var(--app-border)]"
-              : "bg-app-elevated text-app-primary shadow-sm"
+              ? "bg-app-elevated text-app-primary shadow-[var(--app-shadow-sm,0_1px_2px_#0000001a)] ring-1 ring-[color:var(--app-border)]"
+              : "bg-app-elevated text-app-primary"
             : "text-app-muted hover:text-app-secondary"
         }`}
       >
@@ -48,11 +48,11 @@ export function ThemeToggle() {
         aria-label={followingSystem ? "Dark theme (following system)" : "Dark theme"}
         aria-pressed={moonActive}
         onClick={() => setAppearance("dark")}
-        className={`rounded-full p-1.5 transition-all duration-200 ${
+        className={`rounded-[5px] p-1.5 transition-all duration-200 ${
           moonActive
             ? followingSystem
-              ? "bg-app-elevated text-app-primary shadow-sm ring-1 ring-[color:var(--app-border)]"
-              : "bg-app-elevated text-app-primary shadow-sm"
+              ? "bg-app-elevated text-app-primary shadow-[var(--app-shadow-sm,0_1px_2px_#0000001a)] ring-1 ring-[color:var(--app-border)]"
+              : "bg-app-elevated text-app-primary"
             : "text-app-muted hover:text-app-secondary"
         }`}
       >

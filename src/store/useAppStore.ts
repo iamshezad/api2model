@@ -33,6 +33,8 @@ interface AppState {
   saveCurrentToHistory: (customLabel?: string) => void;
   renameHistoryEntry: (id: string, label: string) => void;
   deleteHistoryEntry: (id: string) => void;
+  clearHistory: () => void;
+  resetAppData: () => void;
 }
 
 export function inferHistoryLabel(rawJson: string): string {
@@ -168,6 +170,17 @@ export const useAppStore = create<AppState>()(
           history: s.history.filter((h) => h.id !== id),
         }));
       },
+
+      clearHistory: () => set({ history: [] }),
+
+      resetAppData: () =>
+        set({
+          rawJson: "",
+          parsedBlueprint: null,
+          parseError: null,
+          history: [],
+          historyPanelOpen: false,
+        }),
     }),
     {
       name: "api2model-storage",
